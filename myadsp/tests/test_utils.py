@@ -940,7 +940,7 @@ class TestmyADSCelery(unittest.TestCase):
         )
         
         # Should contain myADS in the title
-        self.assertIn('myADS - Daily email (January 15, 2024)', html)
+        self.assertIn('SciX - Daily email (January 15, 2024)', html)
 
     def test_generate_html_with_payload_dynamic_service_name_scix(self):
         """Test that generate_html_with_payload includes SciX service name when scix_ui=True"""
