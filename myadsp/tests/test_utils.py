@@ -639,7 +639,7 @@ class TestmyADSCelery(unittest.TestCase):
                                                     "bibstem": ["JVST"]}]}})
         )
 
-        results = utils.get_template_query_results(myADSsetup, scix_ui=True)
+        results = utils.get_template_query_results(myADSsetup)
         self.assertEqual(len(results), 1)
         self.assertIn('https://scixplorer.org/search', results[0]['query_url'])
 
@@ -715,7 +715,7 @@ class TestmyADSCelery(unittest.TestCase):
         }]
         
         html = utils.payload_to_html(test_payload, col=1, frequency='daily', 
-                                    email_address='test@example.com', scix_ui=True)
+                                    email_address='test@example.com')
         
         expected_abs_url = self.app._config.get('SCIX_UI_ENDPOINT') + self.app._config.get('ABSTRACT_UI_ENDPOINT')
         expected_abs_url_encoded = expected_abs_url.format('2023test', 'general', 1, 1).replace('&', '&amp;')
@@ -740,13 +740,13 @@ class TestmyADSCelery(unittest.TestCase):
         }]
         
         html = utils.payload_to_html(test_payload, col=1, frequency='daily', 
-                                    email_address='test@example.com', scix_ui=False)
+                                    email_address='test@example.com')
         
-        expected_abs_url = self.app._config.get('UI_ENDPOINT') + self.app._config.get('ABSTRACT_UI_ENDPOINT')
+        expected_abs_url = self.app._config.get('SCIX_UI_ENDPOINT') + self.app._config.get('ABSTRACT_UI_ENDPOINT')
         expected_abs_url_encoded = expected_abs_url.format('2023test', 'general', 1, 1).replace('&', '&amp;')
         self.assertIn(expected_abs_url_encoded, html)
         
-        expected_arxiv_url = self.app._config.get('UI_ENDPOINT') + self.app._config.get('ARXIV_URL')
+        expected_arxiv_url = self.app._config.get('SCIX_UI_ENDPOINT') + self.app._config.get('ARXIV_URL')
         expected_arxiv_url_encoded = expected_arxiv_url.format('2023arXiv.test', 'general', 1, 2).replace('&', '&amp;')
         self.assertIn(expected_arxiv_url_encoded, html)
 
@@ -763,7 +763,7 @@ class TestmyADSCelery(unittest.TestCase):
         }]
 
         html = utils.payload_to_html(test_payload, col=1, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False)
+                                            email_address='test@example.com')
         
         self.assertIn('Test Title', html)
         self.assertIn('Smith, J', html)
@@ -793,15 +793,15 @@ class TestmyADSCelery(unittest.TestCase):
         date_formatted = get_date().strftime("%B %d, %Y")
 
         original_results_one_column = utils.generate_html_with_payload(test_payload, col=1, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False, date_formatted=date_formatted)
+                                            email_address='test@example.com', date_formatted=date_formatted)
         original_size_one_column = len(original_results_one_column.encode('utf-8'))
 
         original_results_two_column = utils.generate_html_with_payload(test_payload, col=2, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False, date_formatted=date_formatted)
+                                            email_address='test@example.com', date_formatted=date_formatted)
         original_size_two_column = len(original_results_two_column.encode('utf-8'))
 
         html = utils.payload_to_html(test_payload, col=1, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False)
+                                            email_address='test@example.com')
         
         # Assert that there are results in the HTML
         result_count = html.count('2023test')
@@ -839,15 +839,15 @@ class TestmyADSCelery(unittest.TestCase):
         date_formatted = get_date().strftime("%B %d, %Y")
 
         original_results_one_column = utils.generate_html_with_payload(test_payload, col=1, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False, date_formatted=date_formatted)
+                                            email_address='test@example.com', date_formatted=date_formatted)
         original_size_one_column = len(original_results_one_column.encode('utf-8'))
 
         original_results_two_column = utils.generate_html_with_payload(test_payload, col=2, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False, date_formatted=date_formatted)
+                                            email_address='test@example.com', date_formatted=date_formatted)
         original_size_two_column = len(original_results_two_column.encode('utf-8'))
 
         html = utils.payload_to_html(test_payload, col=1, frequency='daily',
-                                            email_address='test@example.com', scix_ui=False)
+                                            email_address='test@example.com')
         
         # Should have some queries but not all
         query_count = sum(1 for i in range(100) if f'Query {i}' in html)
@@ -882,7 +882,6 @@ class TestmyADSCelery(unittest.TestCase):
                 frequency='daily',
                 email_address='test@example.com',
                 date_formatted=date_formatted,
-                scix_ui=False
             )
             
             # Should return None
@@ -908,7 +907,6 @@ class TestmyADSCelery(unittest.TestCase):
                 col=5,  # Invalid column count
                 frequency='daily',
                 email_address='test@example.com',
-                scix_ui=False
             )
             
             # Should return None since generate_html_with_payload returns None
@@ -936,7 +934,6 @@ class TestmyADSCelery(unittest.TestCase):
             frequency='daily',
             email_address='test@example.com',
             date_formatted='January 15, 2024',
-            scix_ui=False
         )
         
         # Should contain myADS in the title
@@ -959,7 +956,6 @@ class TestmyADSCelery(unittest.TestCase):
             frequency='weekly',
             email_address='test@example.com',
             date_formatted='January 15, 2024',
-            scix_ui=True
         )
         
         # Should contain SciX in the title

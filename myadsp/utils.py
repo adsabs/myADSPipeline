@@ -118,7 +118,7 @@ def get_user_email(userid=None):
         return None
 
 
-def get_template_query_results(myADSsetup, scix_ui=False):
+def get_template_query_results(myADSsetup):
     """
     Retrieves results for a templated query
     :param myADSsetup: dict containing query terms, params, and metadata
@@ -193,7 +193,7 @@ def get_template_query_results(myADSsetup, scix_ui=False):
                                          headers={'Authorization': 'Bearer {0}'.format(config.get('API_TOKEN'))})
                 name[i] = name[i] % int(cites_r.json()['stats']['stats_fields']['citation_count']['sum'])
         
-        ui_endpoint = config.get('SCIX_UI_ENDPOINT') if scix_ui else config.get('UI_ENDPOINT')
+        ui_endpoint = config.get('SCIX_UI_ENDPOINT')
         
         query_url = query.replace(
                 config.get('API_SOLR_QUERY_ENDPOINT') + '?',
@@ -282,14 +282,13 @@ env.globals['_get_first_author_formatted'] = _get_first_author_formatted
 env.globals['_get_title'] = _get_title
 
 
-def payload_to_html(payload=None, col=1, frequency='daily', email_address=None, scix_ui=False):
+def payload_to_html(payload=None, col=1, frequency='daily', email_address=None):
     """
     Converts the myADS results into the HTML formatted message payload
     :param payload: list of dicts
     :param col: number of columns to display in formatted email (1 or 2)
     :param frequency: 'daily' or 'weekly' notification
     :param email_address: email address of user, for footer
-    :param scix_ui: bool, if True use SCIX endpoints
     :return: HTML formatted payload
     """
 
@@ -306,7 +305,7 @@ def payload_to_html(payload=None, col=1, frequency='daily', email_address=None, 
 
     max_size_bytes = config.get('MAX_EMAIL_SIZE') # 24MB
 
-    full_html = generate_html_with_payload(payload, col, frequency, email_address, date_formatted, scix_ui)
+    full_html = generate_html_with_payload(payload, col, frequency, email_address, date_formatted)
     if full_html is None:
         logger.error('generate_html_with_payload returned None - template rendering may have failed')
         return None
@@ -323,7 +322,7 @@ def payload_to_html(payload=None, col=1, frequency='daily', email_address=None, 
 
     for item in payload: 
         truncated_payload.append(item)
-        test_html = generate_html_with_payload(truncated_payload, col, frequency, email_address, date_formatted, scix_ui)
+        test_html = generate_html_with_payload(truncated_payload, col, frequency, email_address, date_formatted)
         test_size = len(test_html.encode('utf-8'))
 
         if test_size <= max_size_bytes: 
@@ -349,7 +348,7 @@ def payload_to_html(payload=None, col=1, frequency='daily', email_address=None, 
                 test_item['results'] = original_results[:mid]
                 truncated_payload.append(test_item)
 
-                test_html = generate_html_with_payload(truncated_payload, col, frequency, email_address, date_formatted, scix_ui)
+                test_html = generate_html_with_payload(truncated_payload, col, frequency, email_address, date_formatted)
                 test_size = len(test_html.encode('utf-8'))
 
                 if test_size <= max_size_bytes: 
@@ -369,7 +368,7 @@ def payload_to_html(payload=None, col=1, frequency='daily', email_address=None, 
     return final_html
                 
                 
-def generate_html_with_payload(payload, col, frequency, email_address, date_formatted, scix_ui=False):
+def generate_html_with_payload(payload, col, frequency, email_address, date_formatted):
 
 
     abs_url = config.get('SCIX_UI_ENDPOINT') 
