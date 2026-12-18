@@ -13,11 +13,11 @@ class Email(object):
 
 class myADSTemplate(Email):
     """
-    myADS email template
+    SciX email template
     """
 
     msg_plain = """
-        SciX: Personal Email Notification Service Results
+        SciX Personal Email Notification Service Results
     
         {payload}
         """
