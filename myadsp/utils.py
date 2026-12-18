@@ -38,7 +38,7 @@ env = Environment(
 
 # =============================== FUNCTIONS ======================================= #
 
-def send_email(email_addr='', email_template=Email, payload_plain=None, payload_html=None, subject=None, service_name='myADS'):
+def send_email(email_addr='', email_template=Email, payload_plain=None, payload_html=None, subject=None, service_name='SciX'):
     """
     Encrypts a payload using itsDangerous.TimeSerializer, adding it along with a base
     URL to an email template. Sends an email with this data using the current app's
@@ -48,7 +48,7 @@ def send_email(email_addr='', email_template=Email, payload_plain=None, payload_
     :param payload_plain: basestring
     :param payload_html: basestring (formatted HTML)
     :param subject: basestring
-    :param service_name: basestring (myADS or SciX)
+    :param service_name: basestring (SciX)
     :return: msg: MIMEMultipart
     """
     if (email_addr == '') or (email_addr is None):
@@ -371,14 +371,10 @@ def payload_to_html(payload=None, col=1, frequency='daily', email_address=None, 
                 
 def generate_html_with_payload(payload, col, frequency, email_address, date_formatted, scix_ui=False):
 
-    if scix_ui:
-        abs_url = config.get('SCIX_UI_ENDPOINT') 
-        arxiv_url = config.get('SCIX_UI_ENDPOINT') 
-        service_name = 'SciX'
-    else:
-        abs_url = config.get('UI_ENDPOINT')
-        arxiv_url = config.get('UI_ENDPOINT')
-        service_name = 'myADS'
+
+    abs_url = config.get('SCIX_UI_ENDPOINT') 
+    arxiv_url = config.get('SCIX_UI_ENDPOINT') 
+    service_name = 'SciX'
 
     abs_url += config.get('ABSTRACT_UI_ENDPOINT')
     arxiv_url += config.get('ARXIV_URL')

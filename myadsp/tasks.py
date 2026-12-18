@@ -215,7 +215,7 @@ def task_process_myads(message):
         email = utils.get_user_email(userid=userid)
 
     # Dynamic subject based on UI type
-    service_name = 'SciX' if scix_ui else 'myADS'
+    service_name = 'SciX'
     if message['frequency'] == 'daily':
         subject = f'Daily {service_name} Notification'
     else:

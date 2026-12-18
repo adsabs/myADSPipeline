@@ -18,7 +18,7 @@ from ..emails import myADSTemplate
 from adsputils import get_date
 
 payload = [{'name': 'Query 1',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/q=bibstem%3Aarxiv?utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl',
+            'query_url': 'https://scixplorer.org/search/q=bibstem%3Aarxiv?utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl',
             'results': [{"author_norm": ["Nantais, J", "Huchra, J"],
                          "bibcode":"2012yCat..51392620N",
                          "title":["VizieR Online Data Catalog: Spectroscopy of M81 globular clusters"],
@@ -32,7 +32,7 @@ payload = [{'name': 'Query 1',
            'qtype': 'general',
             'id': 123},
            {'name': 'Query 2',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/q=bibstem%3Aarxiv?utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl',
+            'query_url': 'https://scixplorer.org/search/q=bibstem%3Aarxiv?utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl',
             'results': [{"author_norm": ["Nantais, J", "Huchra, J"],
                          "bibcode": "2012yCat..51392620N",
                          "title": ["VizieR Online Data Catalog: Spectroscopy of M81 globular clusters"],
@@ -237,7 +237,7 @@ class TestmyADSCelery(unittest.TestCase):
         results = utils.get_template_query_results(myADSsetup)
         start = (adsputils.get_date() - datetime.timedelta(days=25)).date()
         end = adsputils.get_date().date()
-        query_url = 'https://ui.adsabs.harvard.edu/search?q={0}&sort={1}'. \
+        query_url = 'https://scixplorer.org/search?q={0}&sort={1}'. \
                          format(quote_plus('bibstem:arxiv (arxiv_class:(astro-ph.*) (AGN)) '
                                            'entdate:["{0}Z00:00" TO "{1}Z23:59"] pubdate:[{2}-00 TO *]'.format(start, end, start_year)),
                                 quote_plus("score desc, bibcode desc"))
@@ -331,7 +331,7 @@ class TestmyADSCelery(unittest.TestCase):
         )
 
         results = utils.get_template_query_results(myADSsetup)
-        query_url = 'https://ui.adsabs.harvard.edu/search?q={0}&sort={1}'.\
+        query_url = 'https://scixplorer.org/search?q={0}&sort={1}'.\
                          format(quote_plus('citations(author:Kurtz OR author:"Kurtz, M.")'),
                                 quote_plus("entry_date desc, bibcode desc"))
         query_url = query_url + '&utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl'
@@ -394,7 +394,7 @@ class TestmyADSCelery(unittest.TestCase):
         )
 
         results = utils.get_template_query_results(myADSsetup)
-        query_url = 'https://ui.adsabs.harvard.edu/search?q={0}&sort={1}'.\
+        query_url = 'https://scixplorer.org/search?q={0}&sort={1}'.\
                          format(quote_plus('author:Kurtz entdate:["{0}Z00:00" TO "{1}Z23:59"] pubdate:[{2}-00 TO *]'.format(start, end, start_year)),
                                 quote_plus("score desc, bibcode desc"))
         query_url = query_url + '&utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl'
@@ -519,15 +519,15 @@ class TestmyADSCelery(unittest.TestCase):
         )
 
         results = utils.get_template_query_results(myADSsetup)
-        query_url1 = 'https://ui.adsabs.harvard.edu/search?q={0}&sort={1}'.\
+        query_url1 = 'https://scixplorer.org/search?q={0}&sort={1}'.\
                          format(quote_plus('AGN arxiv_class:(astro-ph.* OR physics.space-ph) entdate:["{0}Z00:00" TO "{1}Z23:59"] pubdate:[{2}-00 TO *]'.format(start, end, start_year)),
                                 quote_plus("entry_date desc, bibcode desc"))
         query_url1 = query_url1 + '&utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl'
-        query_url2 = 'https://ui.adsabs.harvard.edu/search?q={0}&sort={1}'.\
+        query_url2 = 'https://scixplorer.org/search?q={0}&sort={1}'.\
                          format(quote_plus('trending(AGN arxiv_class:(astro-ph.* OR physics.space-ph))'),
                                 quote_plus("score desc, bibcode desc"))
         query_url2 = query_url2 + '&utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl'
-        query_url3 = 'https://ui.adsabs.harvard.edu/search?q={0}&sort={1}'.\
+        query_url3 = 'https://scixplorer.org/search?q={0}&sort={1}'.\
                          format(quote_plus('useful(AGN arxiv_class:(astro-ph.* OR physics.space-ph))'),
                                 quote_plus("score desc, bibcode desc"))
         query_url3 = query_url3 + '&utm_source=myads&utm_medium=email&utm_campaign=type:{0}&utm_term={1}&utm_content=queryurl'
@@ -582,7 +582,7 @@ class TestmyADSCelery(unittest.TestCase):
         formatted_payload = utils.payload_to_plain(payload)
     
         split_payload = formatted_payload.split('\n')
-        self.assertEqual(split_payload[0].strip(), 'Query 1 (https://ui.adsabs.harvard.edu/search/q=bibstem%3Aarxiv?utm_source=myads&utm_medium=email&utm_campaign=type:general&utm_term=123&utm_content=queryurl)')
+        self.assertEqual(split_payload[0].strip(), 'Query 1 (https://scixplorer.org/search/q=bibstem%3Aarxiv?utm_source=myads&utm_medium=email&utm_campaign=type:general&utm_term=123&utm_content=queryurl)')
         self.assertEqual(split_payload[1].strip(), '"VizieR Online Data Catalog: Spectroscopy of M81 globular ' +
                                                     'clusters," Nantais, J and Huchra, J (2012yCat..51392620N)')
 
@@ -698,7 +698,7 @@ class TestmyADSCelery(unittest.TestCase):
         results = utils.get_template_query_results(myADSsetup)
         self.assertEqual(len(results), 1)
         self.assertNotIn('https://scixplorer.org/search/', results[0]['query_url'])
-        self.assertIn('https://ui.adsabs.harvard.edu/search', results[0]['query_url'])
+        self.assertIn('https://scixplorer.org/search', results[0]['query_url'])
         
 
     def test_payload_to_html_scix_ui_true(self):
@@ -730,7 +730,7 @@ class TestmyADSCelery(unittest.TestCase):
         """Test that scix_ui=False uses ADS endpoints in HTML payload"""
         test_payload = [{
             'name': 'Test Query',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/test',
+            'query_url': 'https://scixplorer.org/search/test',
             'results': [
                 {'bibcode': '2023test', 'title': ['Test Title'], 'author_norm': ['Smith, J'], 'bibstem': ['ApJ']},
                 {'bibcode': '2023arXiv.test', 'title': ['arXiv Test Title'], 'author_norm': ['Jones, A'], 'bibstem': ['arXiv'], 'arxiv_id': 'arXiv:2023.test'}
@@ -754,7 +754,7 @@ class TestmyADSCelery(unittest.TestCase):
         """Test that small payloads are not truncated"""
         test_payload = [{
             'name': 'Small Query',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/test',
+            'query_url': 'https://scixplorer.org/search/test',
             'results': [
                 {'bibcode': '2023test', 'title': ['Test Title'], 'author_norm': ['Smith, J'], 'bibstem': ['ApJ']}
             ],
@@ -784,7 +784,7 @@ class TestmyADSCelery(unittest.TestCase):
         
         test_payload = [{
             'name': 'Large Query',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/test',
+            'query_url': 'https://scixplorer.org/search/test',
             'results': large_results,
             'qtype': 'general',
             'id': 1
@@ -830,7 +830,7 @@ class TestmyADSCelery(unittest.TestCase):
             
             test_payload.append({
                 'name': f'Query {q}',
-                'query_url': f'https://ui.adsabs.harvard.edu/search/query{q}',
+                'query_url': f'https://scixplorer.org/search/query{q}',
                 'results': results,
                 'qtype': 'general',
                 'id': q
@@ -864,7 +864,7 @@ class TestmyADSCelery(unittest.TestCase):
         """Test that generate_html_with_payload returns None for invalid column count"""
         test_payload = [{
             'name': 'Test Query',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/test',
+            'query_url': 'https://scixplorer.org/search/test',
             'results': [
                 {'bibcode': '2023test', 'title': ['Test Title'], 'author_norm': ['Smith, J'], 'bibstem': ['ApJ']}
             ],
@@ -893,7 +893,7 @@ class TestmyADSCelery(unittest.TestCase):
         """Test that payload_to_html handles invalid column count gracefully"""
         test_payload = [{
             'name': 'Test Query',
-            'query_url': 'https://ui.adsabs.harvard.edu/search/test',
+            'query_url': 'https://scixplorer.org/search/test',
             'results': [
                 {'bibcode': '2023test', 'title': ['Test Title'], 'author_norm': ['Smith, J'], 'bibstem': ['ApJ']}
             ],
@@ -923,7 +923,7 @@ class TestmyADSCelery(unittest.TestCase):
         """Test that generate_html_with_payload includes myADS service name when scix_ui=False"""
         test_payload = [{
             'name': 'Test Query',
-            'query_url': 'https://ui.adsabs.harvard.edu/search?{0}&{1}',
+            'query_url': 'https://scixplorer.org/search?{0}&{1}',
             'query': 'test query',
             'results': [{'bibcode': '2023test', 'title': ['Test Title'], 'author_norm': ['Smith, J'], 'bibstem': ['ApJ']}],
             'qtype': 'general',
@@ -940,7 +940,7 @@ class TestmyADSCelery(unittest.TestCase):
         )
         
         # Should contain myADS in the title
-        self.assertIn('myADS - Daily email (January 15, 2024)', html)
+        self.assertIn('SciX - Daily email (January 15, 2024)', html)
 
     def test_generate_html_with_payload_dynamic_service_name_scix(self):
         """Test that generate_html_with_payload includes SciX service name when scix_ui=True"""

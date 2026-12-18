@@ -17,9 +17,9 @@ class myADSTemplate(Email):
     """
 
     msg_plain = """
-        SAO ADS/SciX: myADS Personal Notification Service Results
+        SciX: Personal Email Notification Service Results
     
         {payload}
         """
     msg_html = """{payload}"""
-    subject = u'myADS Notification'
+    subject = u'SciX Email Notification'
