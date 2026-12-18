@@ -10,13 +10,13 @@ CELERY_BROKER = 'pyamqp://'
 
 API_TOKEN = 'fix me'
 
-UI_ENDPOINT = 'https://ui.adsabs.harvard.edu'
+UI_ENDPOINT = 'https://scixplorer.org'
 SCIX_UI_ENDPOINT = 'https://scixplorer.org'
 ABSTRACT_UI_ENDPOINT = '/abs/{0}/abstract?utm_source=myads&utm_medium=email&utm_campaign=type:{1}&utm_term={2}&utm_content=rank:{3}'
 BIGQUERY_ENDPOINT = UI_ENDPOINT + '/search/q=docs(%s)'
 QUERY_ENDPOINT = UI_ENDPOINT + '/search?%s' 
 
-API_ENDPOINT = 'https://api.adsabs.harvard.edu'
+API_ENDPOINT = 'https://api.scixplorer.org'
 API_SOLR_QUERY_ENDPOINT = API_ENDPOINT + '/v1/search/query/'
 API_VAULT_MYADS_USERS = API_ENDPOINT + '/v1/vault/myads-users/%s'
 API_VAULT_MYADS_SETUP = API_ENDPOINT + '/v1/vault/get-myads/%s'
